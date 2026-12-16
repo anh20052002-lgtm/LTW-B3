@@ -68,13 +68,13 @@ CREATE TABLE IF NOT EXISTS `customer_requests` (
 
 -- ====================================================================
 -- DỮ LIỆU MẪU NEXA CRM
--- Tài khoản quản trị mẫu chưa kích hoạt. Trong thư mục dự án,
--- chạy php config.php create-admin để tạo hoặc kích hoạt tài khoản.
+-- Tài khoản admin@example.test đã kích hoạt cho bản thực hành cục bộ.
+-- Chỉ dùng trên localhost. Không dùng tài khoản mẫu khi triển khai công khai.
 -- ====================================================================
 
 -- 1. Chèn tài khoản quản trị viên
 INSERT INTO `admins` (`id`, `name`, `email`, `password_hash`, `is_active`) VALUES
-(1, 'Quản trị viên Nexa', 'admin@example.test', '!DISABLED_CREATE_WITH_CLI', 0);
+(1, 'Quản trị viên Nexa', 'admin@example.test', '$2y$10$O46t8ZJH2gqzELitShjC3.lX02KEnhW1i8YpM5RjXWCreAiN5qO9m', 1);
 
 -- 2. Chèn hồ sơ khách hàng
 INSERT INTO `customers` (`id`, `full_name`, `phone`, `email`, `company`, `notes`, `created_at`) VALUES

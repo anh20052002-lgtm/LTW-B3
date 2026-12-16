@@ -3,7 +3,7 @@
 
 1. Bấm **Code → Download ZIP**, giải nén toàn bộ và mở thư mục có `index.php`.
 2. Nhấp đúp **CHAY-WEB.cmd**. Có thể giải nén ngoài htdocs. Nếu XAMPP ở thư mục riêng, nhập đường dẫn khi được hỏi.
-3. Trang khách tự mở. Khi chưa có Admin hoạt động, quay lại cửa sổ lệnh và nhập **Y** để tạo tài khoản, hoặc **N** để bỏ qua. Sau đó dùng đường dẫn đăng nhập trong cửa sổ. Mật khẩu nên dài từ 12 đến 72 ký tự ASCII.
+3. Trang khách tự mở. Mở đường dẫn đăng nhập hiện trong cửa sổ lệnh. Khi cài mới, tài khoản mẫu **admin@example.test** đã hoạt động. Mật khẩu được cung cấp riêng cho buổi thực hành. Với database cũ chưa có Admin hoạt động, nhập **Y** khi được hỏi để tạo hoặc kích hoạt tài khoản.
 4. Giữ cửa sổ lệnh trong lúc trình bày. Nhấn Enter theo hướng dẫn để dừng Apache riêng. MySQL vẫn chạy và có thể dừng từ XAMPP Control Panel khi không còn ứng dụng sử dụng.
 
 Trình chạy dùng Apache trên 127.0.0.1 với cổng trống, không sửa cấu hình Apache chung. MySQL dùng cổng trong my.ini. Chỉ nhập database.sql khi chưa có nexa_crm. Nếu cơ sở dữ liệu đã tồn tại nhưng thiếu bảng, trình chạy dừng để bạn kiểm tra. Khi tài khoản MySQL khác mặc định, đặt NEXA_DB_USER và NEXA_DB_PASS trong môi trường Windows trước khi chạy. Không lưu mật khẩu vào mã nguồn.
@@ -50,7 +50,7 @@ LTW th3/
 
 1. Giải nén để có `C:\xampp\htdocs\LTW th3\index.php`. Mở **XAMPP Control Panel**, bật **Apache** và **MySQL**.
 2. Khi cài mới, mở [phpMyAdmin](http://localhost/phpmyadmin/), chọn **Nhập** và chọn `database.sql`. **Nếu đã có `nexa_crm`, bỏ qua bước này.** Bản LTW-B3 và bản LTW th3 cùng dùng dữ liệu này theo cấu hình mặc định. Nếu thông tin kết nối khác, kiểm tra `config.php`.
-3. Tài khoản mẫu chưa kích hoạt. Nếu chưa có Admin, mở PowerShell trong thư mục `LTW th3` và chạy `& 'C:\xampp\php\php.exe' config.php create-admin`. Nhập họ tên, email và mật khẩu theo hướng dẫn.
+3. Khi cài mới, đăng nhập bằng **admin@example.test**. Nếu dùng database cũ chưa có Admin hoạt động, mở PowerShell trong thư mục `LTW th3` và chạy `& 'C:\xampp\php\php.exe' config.php create-admin`. Nhập họ tên, email và mật khẩu theo hướng dẫn.
 4. Mở [trang khách hàng](http://localhost/LTW%20th3/index.php), [trang đăng nhập](http://localhost/LTW%20th3/login.php) hoặc [trang quản trị](http://localhost/LTW%20th3/admin.php).
 5. Với dữ liệu mẫu, thử tra cứu mã `NX-A31B920C4D01` bằng số điện thoại `0901234501`.
 
