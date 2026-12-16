@@ -102,7 +102,7 @@ function canonicalPhone($phone) {
 }
 
 
-// Cài đặt lần đầu trên XAMPP
+
 if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === 'create-admin') {
     $name = getenv('NEXA_ADMIN_NAME') ?: trim(readline('Họ tên Admin: '));
     $email = strtolower(getenv('NEXA_ADMIN_EMAIL') ?: trim(readline('Email Admin: ')));

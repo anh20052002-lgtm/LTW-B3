@@ -141,7 +141,7 @@ if (isset($_GET['ajax']) || isset($_POST['ajax'])) {
                             if (!$check->fetchColumn()) jsonResponse(false, 'Khách hàng không tồn tại.', null, 400);
                         }
 
-                        // Thiếu trường customer_id thì giữ hồ sơ cũ. Giá trị trống sẽ gỡ liên kết.
+
                         $link = isset($_POST['customer_id']) ? 1 : 0;
                         $stmt = $pdo->prepare('UPDATE customer_requests SET customer_id = IF(?, ?, customer_id), full_name = ?, phone = ?,
                             email = ?, service = ?, message = ?, status = ?, updated_at = NOW() WHERE id = ?');
@@ -173,7 +173,7 @@ if (isset($_GET['ajax']) || isset($_POST['ajax'])) {
             jsonResponse(false, 'Không tìm thấy chức năng.', null, 404);
         }
 
-        // Chỉ yêu cầu tư vấn có thao tác đổi trạng thái.
+
         if ($ajaxModule === 'requests' && $action === 'status') {
             $id = intval($_POST['id'] ?? 0);
             if ($id <= 0 || !ctype_digit($_POST['id'])) jsonResponse(false, 'Mã không hợp lệ.', null, 400);
@@ -393,7 +393,7 @@ $hint = $requests ? 'Tên, số điện thoại hoặc mã yêu cầu…' : 'Tê
                 </div>
             </div>
 
-            <!-- Thêm và sửa dùng chung một form cho mỗi bảng. -->
+
             <div class="modal" id="recordModal" tabindex="-1" aria-labelledby="recordModalTitle">
                 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" style="max-width: 660px;">
                     <div class="modal-content">

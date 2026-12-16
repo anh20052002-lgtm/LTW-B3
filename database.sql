@@ -1,17 +1,17 @@
--- ====================================================================
--- CƠ SỞ DỮ LIỆU QUẢN LÝ KHÁCH HÀNG VÀ YÊU CẦU TƯ VẤN (NEXA CRM)
--- BẢNG MÃ UTF-8 Unicode (utf8mb4)
--- Chỉ nhập một lần khi cài mới để tránh trùng dữ liệu mẫu.
--- ====================================================================
+
+
+
+
+
 
 CREATE DATABASE IF NOT EXISTS `nexa_crm`
 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE `nexa_crm`;
 
--- --------------------------------------------------------
--- Bảng 1 - admins - Tài khoản quản trị viên
--- --------------------------------------------------------
+
+
+
 CREATE TABLE IF NOT EXISTS `admins` (
   `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   `name` VARCHAR(100) NOT NULL,
@@ -22,9 +22,9 @@ CREATE TABLE IF NOT EXISTS `admins` (
   UNIQUE KEY `uq_admin_email` (`email`)
 ) ENGINE=InnoDB;
 
--- --------------------------------------------------------
--- Bảng 2 - customers - Hồ sơ khách hàng
--- --------------------------------------------------------
+
+
+
 CREATE TABLE IF NOT EXISTS `customers` (
   `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   `full_name` VARCHAR(100) NOT NULL,
@@ -39,9 +39,9 @@ CREATE TABLE IF NOT EXISTS `customers` (
   INDEX `idx_customer_created` (`created_at`, `id`)
 ) ENGINE=InnoDB;
 
--- --------------------------------------------------------
--- Bảng 3 - customer_requests - Yêu cầu tư vấn
--- --------------------------------------------------------
+
+
+
 CREATE TABLE IF NOT EXISTS `customer_requests` (
   `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   `tracking_code` VARCHAR(15) NOT NULL,
@@ -66,17 +66,17 @@ CREATE TABLE IF NOT EXISTS `customer_requests` (
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ====================================================================
--- DỮ LIỆU MẪU NEXA CRM
--- Tài khoản admin@example.test đã kích hoạt cho bản thực hành cục bộ.
--- Chỉ dùng trên localhost. Không dùng tài khoản mẫu khi triển khai công khai.
--- ====================================================================
 
--- 1. Chèn tài khoản quản trị viên
+
+
+
+
+
+
 INSERT INTO `admins` (`id`, `name`, `email`, `password_hash`, `is_active`) VALUES
 (1, 'Quản trị viên Nexa', 'admin@example.test', '$2y$10$O46t8ZJH2gqzELitShjC3.lX02KEnhW1i8YpM5RjXWCreAiN5qO9m', 1);
 
--- 2. Chèn hồ sơ khách hàng
+
 INSERT INTO `customers` (`id`, `full_name`, `phone`, `email`, `company`, `notes`, `created_at`) VALUES
 (1, 'Nguyễn Minh Anh', '0901234501', 'minhanh@example.test', 'An Nhiên Studio', 'Quan tâm xây dựng website giới thiệu doanh nghiệp.', DATE_SUB(NOW(), INTERVAL 18 DAY)),
 (2, 'Trần Hoàng Nam', '0912345602', 'hoangnam@example.test', 'Mộc Design', 'Ưu tiên hệ thống quản lý thông tin khách hàng.', DATE_SUB(NOW(), INTERVAL 15 DAY)),
@@ -85,7 +85,7 @@ INSERT INTO `customers` (`id`, `full_name`, `phone`, `email`, `company`, `notes`
 (5, 'Võ Khánh Linh', '0985678905', 'khanhlinh@example.test', 'Linh Flower', 'Liên hệ tư vấn trong giờ hành chính.', DATE_SUB(NOW(), INTERVAL 8 DAY)),
 (6, 'Đặng Đức Huy', '0866789006', 'duchuy@example.test', 'Nova Learning', 'Mong muốn tối ưu trải nghiệm khách hàng.', DATE_SUB(NOW(), INTERVAL 6 DAY));
 
--- 3. Chèn yêu cầu tư vấn. Mỗi yêu cầu lưu riêng thông tin liên hệ.
+
 INSERT INTO `customer_requests` (`tracking_code`, `customer_id`, `full_name`, `phone`, `email`, `service`, `message`, `status`, `created_at`, `updated_at`) VALUES
 ('NX-A31B920C4D01', 1, 'Nguyễn Minh Anh', '0901234501', 'minhanh@example.test', 'website', 'Tôi cần thiết kế website giới thiệu studio với danh mục dự án và biểu mẫu liên hệ. Mong nhận được tư vấn về thời gian và quy trình triển khai.', 'new', DATE_SUB(NOW(), INTERVAL 2 HOUR), DATE_SUB(NOW(), INTERVAL 2 HOUR)),
 ('NX-A31B920C4D02', NULL, 'Bùi Ngọc Mai', '0387890107', 'ngocmai@example.test', 'marketing', 'Doanh nghiệp muốn triển khai chiến dịch quảng bá sản phẩm mới trên nền tảng số. Cần trao đổi để xác định mục tiêu và ngân sách phù hợp.', 'new', DATE_SUB(NOW(), INTERVAL 5 HOUR), DATE_SUB(NOW(), INTERVAL 5 HOUR)),

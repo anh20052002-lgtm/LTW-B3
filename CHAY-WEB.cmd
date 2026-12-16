@@ -2,13 +2,13 @@
 setlocal DisableDelayedExpansion
 set "LTW_CMD=%~f0"
 set "LTW_MODE=%~1"
-powershell.exe -NoProfile -Command "$file=[IO.File]::ReadAllText($env:LTW_CMD); & ([scriptblock]::Create($file.Substring($file.LastIndexOf('###LTW###')+9)))"
+powershell.exe -NoProfile -Command "$file=[IO.File]::ReadAllText($env:LTW_CMD); & ([scriptblock]::Create($file.Substring($file.LastIndexOf(':LTWSTART')+9)))"
 if errorlevel 1 (
   if /i not "%LTW_MODE%"=="--check" pause
   exit /b 1
 )
 exit /b 0
-###LTW###
+:LTWSTART
 $ErrorActionPreference = 'Stop'
 $web = $null
 try {
@@ -70,7 +70,7 @@ try {
     if (!$find->fetchColumn()) {
         if ($name !== 'nexa_crm') throw new Exception('Database tuy chinh chua ton tai.');
         $sql = file_get_contents('database.sql');
-        // CREATE without IF NOT EXISTS also protects against two simultaneous launches.
+
         $sql = str_replace('CREATE DATABASE IF NOT EXISTS', 'CREATE DATABASE', $sql);
         $pdo->exec($sql);
         echo "Da tao nexa_crm va nhap du lieu mau.\n";
